@@ -1,0 +1,19 @@
+name:        generate_summary
+display:     "Generate topic summary"
+description: "Reads all pages in a topic and writes a concise summary page."
+input_schema:
+  type: object
+  properties:
+    topic:
+      type: string
+      description: "Wiki topic to summarise"
+    target_slug:
+      type: string
+      description: "Slug for the new summary page (default: 'overview')"
+  required: [topic]
+system_addendum: |
+  Read every page under /mnt/memory/llm-wiki-content/pages/<topic>/.
+  Write a Markdown summary page that covers: key concepts, relationships, and gaps.
+  Include YAML front-matter: title, tags: [summary], updated_at.
+  Save the result back to /mnt/memory/llm-wiki-content/pages/<topic>/<target_slug>.md.
+  Report the word count and page path in your final message.

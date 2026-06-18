@@ -1,0 +1,18 @@
+name:        export_xlsx
+display:     "Export pages to Excel"
+description: "Exports wiki pages for a topic as a formatted .xlsx spreadsheet."
+input_schema:
+  type: object
+  properties:
+    topic:
+      type: string
+      description: "Wiki topic namespace to export (e.g. 'golf-courses')"
+    filter:
+      type: string
+      description: "Optional keyword filter applied to page titles"
+  required: [topic]
+system_addendum: |
+  Build a spreadsheet with columns: Page Title, Summary (1–2 sentences), Tags, Last Updated.
+  Read each page from the mounted memory store under /mnt/memory/llm-wiki-content/pages/<topic>/.
+  Write the output to /mnt/session/outputs/export.xlsx using the xlsx skill.
+  Confirm the file path in your final message.
